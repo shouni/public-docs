@@ -72,9 +72,9 @@ A package called `utils` accepts anything, so **three conditions decide what goe
   `internal/`. What looks general usually turns out to be tied to that project's own decisions.
 
 The third condition is the one that bites: 10 repositories require this module directly. `paging` is
-here for the same reason: listings on GCS (`go-job-kit`) and on Firestore (`gcp-kit/jobstatus`) return
-the same `PageMeta`, and an M2M client reads both through that one type. The base libraries `gcp-kit`,
-`go-job-kit` and `go-notify` depend on it too; nothing here depends back on them.
+here for the same reason: every listing returns the same `PageMeta`, and an M2M client reads them all
+through that one type. The base libraries `gcp-kit` and `go-notify` depend on it too; nothing here
+depends back on them.
 
 [GitHub - shouni/go-utils](https://github.com/shouni/go-utils)
 
@@ -105,10 +105,10 @@ you need.
   validation → run → record the outcome". Shared helpers could not prevent the slips this fixed; owning
   the order makes them impossible to write. Why, and how apps fill it in, is in
   [worker-convention.md](worker-convention.md).
-* **There are two places progress can be recorded**: `jobstatus` here is the Firestore one; the GCS one
-  is in `go-job-kit`. `Recorder` has the same shape (`Begin` / `Record`) in both, and callers do not
-  tell them apart. **Choose by the cost of listing, not by atomicity**: while a prefix scan is enough,
-  GCS is fine; once the history needs queries to filter, move to Firestore.
+* **Progress is recorded in Firestore**: every app keeps its job status in `jobstatus` here, one
+  collection per app, and its history is a query. A GCS counterpart (`go-job-kit`) existed while a
+  prefix scan was enough; once the histories needed filters, the last app moved over and it was
+  archived.
 * **Nothing that does not depend on GCP**: response negotiation and defensive headers went to
   `go-serve-kit`.
 
@@ -190,6 +190,8 @@ The reading normalisation is the subject of
 ---
 
 ### go-job-kit
+
+> **Archived (2026-12-06).** Its last user moved its job status to Firestore (`gcp-kit/jobstatus`), so the GCS listing, its cache and `paging` lost their callers (`paging` lives on in `go-utils`). The code can still be read.
 
 The shared base for asynchronous jobs that are submitted to Cloud Tasks and write their artifacts to
 object storage. **Whether the output is music, video or comics, the skeleton "submit → record progress →
