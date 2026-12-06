@@ -85,9 +85,9 @@ ap-story hit this and narrowed naming to the duplicates that may be collapsed.
 
 ### 2.4 Where state is kept
 
-Firestore (`gcp-kit/jobstatus`) and GCS (`go-job-kit/jobstatus`) are both allowed. `Recorder` has the
-same shape (`Begin` / `Record`) and Lifecycle does not tell them apart. How to choose is in
-[libraries.md](libraries.md#gcp-kit): by the cost of listing, not by atomicity.
+Job status lives in Firestore (`gcp-kit/jobstatus`), one collection per app, and listings are
+queries on it. The GCS variant (`go-job-kit/jobstatus`) was retired on 2026-12-06 when its last
+user moved over ([libraries.md](libraries.md#go-job-kit)).
 
 ### 2.5 Files and names
 
