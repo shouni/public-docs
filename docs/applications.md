@@ -164,7 +164,7 @@ OIDC), is in
 ### AP MCP
 
 A gateway that gathers each service's features as MCP tools behind one endpoint, so that Claude Code can
-call them in conversation. It fronts **five services** (music, MV, comics, voice and review). **The
+call them in conversation. It fronts **four services**. **The
 project is private for now**, so only the design is excerpted here.
 
 * **Tool descriptions are Markdown assets, not Go literals**: a description is prose the model reads on
