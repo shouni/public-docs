@@ -17,7 +17,7 @@ Libraries are listed from the bottom layer up. The overall design and how the la
 [applications.md](applications.md).
 
 Dependency counts below were taken from the `go.mod` files of the owner's repositories (private ones
-included) on 2026-11-10.
+included, archived ones left out) on 2026-12-07.
 
 ---
 
@@ -45,7 +45,7 @@ Owns only the **safety** of outbound connections, and knows neither AI nor cloud
   "passed validation" guarantee nothing**. Scheme handling sits with `go-remote-io`, which actually reads
   and writes.
 
-It has the widest reach in the ecosystem: it appears in the `go.mod` of 11 repositories, 7 of which
+It has the widest reach in the ecosystem: it appears in the `go.mod` of 9 repositories, 5 of which
 require it directly; the rest get it through `go-http-kit`.
 
 An article covers this library alone through four pillars (security, agility, resilience,
@@ -71,7 +71,7 @@ A package called `utils` accepts anything, so **three conditions decide what goe
 * **Used by two or more projects**: something only one project uses stays in that project's
   `internal/`. What looks general usually turns out to be tied to that project's own decisions.
 
-The third condition is the one that bites: 10 repositories require this module directly. `paging` is
+The third condition is the one that bites: 7 repositories require this module directly. `paging` is
 here for the same reason: every listing returns the same `PageMeta`, and an M2M client reads them all
 through that one type. The base libraries `gcp-kit` and `go-notify` depend on it too; nothing here
 depends back on them.
@@ -140,12 +140,13 @@ exponential backoff built in (`httpkit`), and the general-purpose retry engine u
 
 ### go-remote-io
 
-An I/O library that puts Google Cloud Storage, Amazon S3 and the local file system behind one
+An I/O library that puts Google Cloud Storage and the local file system behind one
 `Open(ctx, name)`, picking the backend from the URI scheme. It is **where artifacts are kept**.
 
-* **The core imports no cloud SDK**: the root package holds only the abstraction; the GCS SDK is used
-  only by `remoteio/gcs` and the AWS SDK only by `remoteio/s3`, so an app that uses one never builds
-  the other.
+* **The core imports no cloud SDK**: the root package holds only the abstraction and the local
+  implementation; the GCS SDK is used only by `remoteio/gcs`, so an app that works on local files
+  never builds it. Amazon S3 support (`remoteio/s3`) was removed in v1.14.0 (2026-12-07) because
+  nothing used it.
 * **Fetching source material is `go-web-reader`'s job**: both read `gs://`, but they serve different
   stages (see the next section).
 
@@ -159,7 +160,8 @@ URLs, deleting related objects together) is in
 
 ### go-web-reader
 
-Reads `https://` / `http://` / `gs://` / `s3://` through the same `Open(ctx, uri)`. It is **where
+Reads `https://` / `http://` / `gs://` through the same `Open(ctx, uri)` (`s3://` was removed in
+v1.9.1 (2026-12-07) because nothing used it). It is **where
 source material for the AI comes from**.
 
 Its line with go-remote-io: go-web-reader is read-only, does not read local files, and extracts the
@@ -201,7 +203,7 @@ listing and its cache.
 
 * **It does not reach into the artifacts' domain**: what gets generated is the app's concern; what is
   shared is only how state is recorded and shown as history.
-* **The Firestore counterpart is `gcp-kit/jobstatus`**: how to choose is in [gcp-kit](#gcp-kit) above.
+* **The Firestore counterpart is `gcp-kit/jobstatus`**: why the apps moved to it is in [gcp-kit](#gcp-kit) above.
   `joblist` / `paging` / `cache` exist because object storage has no queries, so a Firestore app does
   not need them.
 

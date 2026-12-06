@@ -281,7 +281,7 @@ grep -rln --include='*.go' 'StatusAccepted' internal/server/handlers | grep -v _
 ```
 
 On the MCP server side, a test checks that the backend routes each tool declares (`endpoints`) exist
-in that backend's `router.go` (it runs only where the five repositories are checked out side by side).
+in that backend's `router.go` (it runs only where the MCP server and its four backends are checked out side by side).
 Move a route and that test fails first.
 
 For a large move, use the same steps as the first migration: register both old and new (pull the
