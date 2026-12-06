@@ -39,6 +39,8 @@ How the asynchronous workflow is assembled is in
 
 ### AP MV
 
+> **Archived (2026-12-06).** No longer deployed: it had not run a job in two months. The code can still be read.
+
 A web application that makes a music video from the Music Recipe (song-structure JSON) written by the
 music service. Gemini writes the cut-by-cut script (Video Recipe), a keyframe image is generated per cut,
 Veo makes each cut's video, and ffmpeg joins them. Structuring the cuts and handing them to Veo is
@@ -122,6 +124,8 @@ API/MCP surface**.
 ---
 
 ### ADK Review
+
+> **Archived (2026-12-06).** No longer deployed: it had not run a review in two months. The code can still be read.
 
 A web application that has an **AI agent** review a Git diff. Rather than handing the diff to a model
 and stopping, it runs as an agent loop on [ADK for Go](https://github.com/google/adk-go).
