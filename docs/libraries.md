@@ -247,8 +247,8 @@ The four packages, lined up from input to output, are the subject of
 ### genai-kit
 
 **The only module in this layer that imports `google.golang.org/genai`.** It holds text generation
-(`gemini`), music generation from lyrics through recipe to audio (`lyria`), video generation submission
-and polling (`veo`), image generation with reference images (`imagegen`), the call guard (`callguard`)
+(`gemini`), music generation from lyrics through recipe to audio (`lyria`), image generation with
+reference images (`imagegen`), the call guard (`callguard`)
 and the shared song-structure vocabulary (`music`).
 
 * **The backend is Vertex AI**: authentication is left to Application Default Credentials, and callers
@@ -277,7 +277,8 @@ A small library that loads, validates and looks up characters (`id` / `name` / `
 
 * **Why it is a library of its own**: the seed and reference assets, the core of consistency, are
   **needed by both comics and video**. Put in either orchestrator, the other would have to import it.
-  Five repositories, `go-comic-kit` and `go-veo-orchestrator` among them, read the same definitions.
+  Several repositories, `go-comic-kit` among them, read the same definitions (the archived
+  `go-veo-orchestrator` did too).
 
 [GitHub - shouni/go-character-kit](https://github.com/shouni/go-character-kit)
 
@@ -319,6 +320,8 @@ MangaState and partial regeneration are the subject of
 
 ### go-veo-orchestrator
 
+> **Archived (2026-12-06).** Its only user, `ap-mv`, was retired, and `genai-kit` dropped `veo` in v1.10.0. The code can still be read.
+
 A backend orchestrator that structures a **Music Recipe** into a sequence of video cuts and hands them
 to Google's video generation AI, **Veo**. AI calls go through `genai-kit`.
 
@@ -334,6 +337,8 @@ to Google's video generation AI, **Veo**. AI calls go through `genai-kit`.
 ---
 
 ### go-review-kit
+
+> **Archived (2026-12-06).** Its only user, `adk-review`, was retired. The code can still be read.
 
 Takes the diff between two Git references, has an AI review it, then saves the result and notifies,
 as one pipeline.
