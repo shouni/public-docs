@@ -246,7 +246,8 @@ The four packages, lined up from input to output, are the subject of
 
 ### genai-kit
 
-**The only module in this layer that imports `google.golang.org/genai`.** It holds text generation
+**The only module in this layer that imports `google.golang.org/genai` for text, music and images**
+(video is [go-video-kit](#go-video-kit)'s). It holds text generation
 (`gemini`), music generation from lyrics through recipe to audio (`lyria`), image generation with
 reference images (`imagegen`), the call guard (`callguard`)
 and the shared song-structure vocabulary (`music`).
@@ -260,9 +261,9 @@ and the shared song-structure vocabulary (`music`).
   and size limit and passes the bytes in `imagegen.Request.References`. Abstracting fetch options inside
   the library would ship dependencies few callers use (an HTTP client, a cache, recompression) to all of
   them.
-* **`MusicRecipe` is the ecosystem's common currency**: the song blueprint in the `music` package is
-  **taken as input, in the same shape, by the video orchestrator too**. `music` is a leaf package with
-  no dependencies, so downstream code that only reads and writes recipes does not import the workflows.
+* **`MusicRecipe` is the ecosystem's common currency**: every app that handles songs reads and writes
+  the song blueprint in the `music` package in the same shape. `music` is a leaf package with no
+  dependencies, so downstream code that only reads and writes recipes does not import the workflows.
 * **Rate limiting is not owned per library**: quota is per project, so the `callguard` guard is placed
   above and shared with text generation. Independent rate limits per library would add up past the quota.
 
@@ -295,6 +296,33 @@ uploads, and depends on neither. **Where the result is saved is the caller's dec
 
 ---
 
+### go-video-kit
+
+Generates video with Gemini Omni on Vertex AI as a plan of short cuts run in order. Three packages,
+one way: `cut` (the plan, no dependencies) ← `omni` (one generation) ← `runner` (the plan in order).
+
+* **Why it is not part of `genai-kit`**: a video is a background generation that has to be polled,
+  and its output is a `gs://` object rather than bytes. Neither fits `genai-kit`'s generators, which
+  return when the call returns and hand back text, images or audio. So the split is deliberate:
+  `genai-kit` takes text, music and images, this module takes video. Both back off on the same retry
+  policy.
+* **No video passes through the process**: the model writes each cut straight to the caller's `gs://`
+  prefix, and reference images are handed over as `gs://` too. A worker generating many cuts never
+  holds one in memory.
+* **It writes no prompts and stores nothing**: how a cut is described, references included, is the
+  app's wording. The runner reports each finished cut to the caller, which saves the plan; a cut that
+  already has a video is skipped on the next run, so a run that stopped midway resumes where it
+  stopped and nothing paid for is generated twice.
+* **Keyframes and frame extraction are outside**: a start image is made by the image libraries, and
+  continuing from the previous cut's last frame is an interface the caller implements, because reading
+  a video and writing an image is storage work.
+* **The successor of `go-veo-orchestrator`, with a different input**: it takes a plan of cuts, not a
+  Music Recipe. Turning a song into cuts is the storyboard, which belongs to the app.
+
+[GitHub - shouni/go-video-kit](https://github.com/shouni/go-video-kit)
+
+---
+
 ## 🎨 Generation Orchestrators
 
 The layer that combines the AI abstractions into one work. The domain of what is being made (the
@@ -320,7 +348,7 @@ MangaState and partial regeneration are the subject of
 
 ### go-veo-orchestrator
 
-> **Archived (2026-12-06).** Its only user, `ap-mv`, was retired, and `genai-kit` dropped `veo` in v1.10.0. The code can still be read.
+> **Archived (2026-12-06).** Its only user, `ap-mv`, was retired, and `genai-kit` dropped `veo` in v1.10.0. The code can still be read. Video generation continues in [go-video-kit](#go-video-kit).
 
 A backend orchestrator that structures a **Music Recipe** into a sequence of video cuts and hands them
 to Google's video generation AI, **Veo**. AI calls go through `genai-kit`.
