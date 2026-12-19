@@ -254,8 +254,6 @@ The first application skipped this, and one README was left with 44% copied from
 
 ## Changelog
 
-- 2026-11-11: Added 2.8 Badges. The order the Go repositories already shared (CI, Status, Language,
-  version or platform, tag, License, Go Reference) is now written down, with the Python tools in it.
 - 2026-09-04: First version. The READMEs of 19 libraries were compared, and the three-way split (godoc
   / README / CLAUDE.md) that only one of them had became the convention for all. The skeleton is not
   fixed; only the heading vocabulary and "what not to write" are. Applying it the same day loosened two
@@ -270,3 +268,5 @@ The first application skipped this, and one README was left with 44% copied from
 - 2026-11-10: Translated to English. The repositories moved to English, so README.md is English with a
   Japanese README.ja.md (3.3 reversed), headings are English, and 2.7 records the language of
   READMEs, CLAUDE.md, comments, messages and test names.
+- 2026-11-11: Added 2.8 Badges. The order the Go repositories already shared (CI, Status, Language,
+  version or platform, tag, License, Go Reference) is now written down, with the Python tools in it.

@@ -161,8 +161,7 @@ URLs, deleting related objects together) is in
 ### go-web-reader
 
 Reads `https://` / `http://` / `gs://` through the same `Open(ctx, uri)` (`s3://` was removed in
-v1.9.1 (2026-12-07) because nothing used it). It is **where
-source material for the AI comes from**.
+v1.9.1 (2026-12-07) because nothing used it). It is **where source material for the AI comes from**.
 
 Its line with go-remote-io: go-web-reader is read-only, does not read local files, and extracts the
 main content from web pages; go-remote-io reads and writes, signs URLs, lists, handles local files and
@@ -203,9 +202,8 @@ listing and its cache.
 
 * **It does not reach into the artifacts' domain**: what gets generated is the app's concern; what is
   shared is only how state is recorded and shown as history.
-* **The Firestore counterpart is `gcp-kit/jobstatus`**: why the apps moved to it is in [gcp-kit](#gcp-kit) above.
-  `joblist` / `paging` / `cache` exist because object storage has no queries, so a Firestore app does
-  not need them.
+* **`joblist` / `paging` / `cache` exist because object storage has no queries**, so a Firestore app
+  (`gcp-kit/jobstatus`) does not need them.
 
 Operational decisions such as concurrent history loading, caching and how `job_id`s are formed are in
 "[Designing AI app artifacts through history, playback and deletion](https://zenn.dev/snknsk/articles/gcs_object_design)".
@@ -251,10 +249,9 @@ The four packages, lined up from input to output, are the subject of
 ### genai-kit
 
 **The only module in this layer that imports `google.golang.org/genai` for text, music and images**
-(video is [go-video-kit](#go-video-kit)'s). It holds text generation
-(`gemini`), music generation from lyrics through recipe to audio (`lyria`), image generation with
-reference images (`imagegen`), the call guard (`callguard`)
-and the shared song-structure vocabulary (`music`).
+(video is [go-video-kit](#go-video-kit)'s). It holds text generation (`gemini`), music generation from
+lyrics through recipe to audio (`lyria`), image generation with reference images (`imagegen`), the
+call guard (`callguard`) and the shared song-structure vocabulary (`music`).
 
 * **The backend is Vertex AI**: authentication is left to Application Default Credentials, and callers
   do not care which backend they are on. The exception is `Config.APIKey`: the latest Lyria is not
@@ -277,8 +274,8 @@ and the shared song-structure vocabulary (`music`).
 
 ### go-character-kit
 
-A small library that loads, validates and looks up characters (`id` / `name` / `seed` /
-`reference_url` / `visual_cues`) defined as JSON.
+A small library that loads, validates and looks up characters defined as JSON (name, visual cues,
+seed and reference images; the fields are in godoc).
 
 * **Why it is a library of its own**: the seed and reference assets, the core of consistency, are
   **needed by both comics and video**. Put in either orchestrator, the other would have to import it.

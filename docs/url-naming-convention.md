@@ -98,12 +98,12 @@ whether the JSON keys collide.
 
 | How | When | Examples |
 |---|---|---|
-| Added flat | The artifact's keys do not overlap the progress keys (`job_id` / `state` / `title` and so on) | A song's `recipe` / `assessment` / `audio_url`, a review's `report_url` |
-| Nested under one key | The artifact has its own `job_id` or `title` | `detail` (video history detail), `comic` (the comic state), `image` (cover art) |
+| Added flat | The artifact's keys do not overlap the progress keys (`job_id` / `state` / `title` and so on) | A song's `recipe` / `assessment` / `audio_url` |
+| Nested under one key | The artifact has its own `job_id` or `title` | `comic` (the comic state), `image` (cover art) |
 
 Embedding something that cannot be added flat makes Go's `encoding/json` drop both keys of the same
-name. Only a few KB go in the body; larger artifacts (a full report and so on) are linked
-(`report_url`) and fetched from `GET /jobs/{jobID}/<artifact>`.
+name. Only a few KB go in the body; larger artifacts (audio and so on) are linked (`audio_url`)
+and fetched from `GET /jobs/{jobID}/<artifact>`.
 
 ### 2.4 Action verbs
 
@@ -281,8 +281,8 @@ grep -rln --include='*.go' 'StatusAccepted' internal/server/handlers | grep -v _
 ```
 
 On the MCP server side, a test checks that the backend routes each tool declares (`endpoints`) exist
-in that backend's `router.go` (it runs only where the MCP server and its four backends are checked out side by side).
-Move a route and that test fails first.
+in that backend's `router.go` (it runs only where the MCP server and its backends are checked out side
+by side). Move a route and that test fails first.
 
 For a large move, use the same steps as the first migration: register both old and new (pull the
 routes under `/jobs/{jobID}` into a `func(r chi.Router)` and mount it at both places with `r.Route`),
