@@ -39,8 +39,12 @@ readers is too long for both.
 | Document | Reader | What it says | Size |
 |---|---|---|---|
 | README.md (+ README.ja.md) | Someone who wants to run it | What it does, how to run it, how to call it | 250-350 lines |
-| CLAUDE.md | Someone who wants to change it | Why it is so, rejected alternatives, holes stepped in, places not to touch | No limit |
+| CLAUDE.md | Someone who wants to change it | Rules that are easy to break and why, rejected alternatives, holes stepped in, places not to touch | Under 200 lines and 20 KB; longer reasons go to `docs/design.md` |
 | public-docs | Someone reading across apps | Conventions spanning apps, and their reasons | — |
+
+What goes under `docs/`, and how to shorten a `CLAUDE.md` that has outgrown its size, is in
+[repository-docs-convention.md](repository-docs-convention.md). Below, "CLAUDE.md" includes its
+`docs/design.md`.
 
 There is one test: **a sentence containing "why", "used to", "rejected" or "it actually happened that"
 belongs in CLAUDE.md.** The README keeps only the facts users have to follow as a result of the
@@ -105,6 +109,7 @@ Each time the README's tables are written, they are checked against the code.
 |---|---|
 | Environment variables | `internal/config` (`env:"..."` tags) |
 | Routes | `internal/server/router.go` |
+| URLs in the sequence diagram | `internal/server/router.go`. One diagram still showed a route that had been renamed (2026-12-25) |
 | `command` | The command constants in `internal/domain` |
 | Project structure | `ls internal` |
 | Type and function names | `grep` that they exist. When renaming, fix the README (both languages) in the same commit |
@@ -169,3 +174,5 @@ The language checks (the switch, Japanese left in `README.md`) are in
   the newest one (usage only, reasons in CLAUDE.md) became the convention.
 - 2026-11-10: Translated to English. The skeleton's headings are now the English ones with a language
   switch; languages follow library-readme-convention.md 2.7.
+- 2026-12-25: `CLAUDE.md` has a size to aim for instead of "no limit"; `docs/` is covered by
+  repository-docs-convention.md.

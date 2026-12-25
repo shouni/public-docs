@@ -64,7 +64,8 @@ span several files and rejected alternatives. A reason confined to one function 
 comment, and the README only points there.
 
 A library without a CLAUDE.md simply has nothing of those two kinds yet. **Add one when it is needed**
-(starting to pile them up in the README is the signal).
+(starting to pile them up in the README is the signal). When it outgrows its size, the long reasons move
+to `docs/design.md`: [repository-docs-convention.md](repository-docs-convention.md).
 
 ### 2.2 Skeleton
 
@@ -151,6 +152,7 @@ README only.
 | `README.md` | English |
 | `README.ja.md` | Japanese copy of `README.md`, same structure, **changed in the same commit**. Both carry a language switch under the badges: `English \| [日本語](README.ja.md)` in `README.md`, `[English](README.md) \| 日本語` in `README.ja.md` |
 | `CLAUDE.md` | English, with no Japanese copy |
+| `docs/` | English, with no Japanese copy. A private repository may use Japanese ([repository-docs-convention.md §2.4](repository-docs-convention.md#24-languages)) |
 | Code comments, doc comments, error and log messages | English |
 | Test names and subtest names | English |
 | Data | Japanese stays only where it is the data itself: prompts, end-user UI text, fixtures, and test case names that are themselves input data |
@@ -270,3 +272,5 @@ The first application skipped this, and one README was left with 44% copied from
   READMEs, CLAUDE.md, comments, messages and test names.
 - 2026-11-11: Added 2.8 Badges. The order the Go repositories already shared (CI, Status, Language,
   version or platform, tag, License, Go Reference) is now written down, with the Python tools in it.
+- 2026-12-25: Added `docs/` to 2.7, and a pointer to repository-docs-convention.md for a `CLAUDE.md` that
+  has grown too long.
