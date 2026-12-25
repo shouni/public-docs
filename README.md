@@ -22,6 +22,7 @@ Cloud Run applications built on them) and the **conventions** several repositori
 | --- | --- |
 | [docs/url-naming-convention.md](docs/url-naming-convention.md) | URL naming for the web applications (the resource skeleton, rejected alternatives, how to find routes that drift) |
 | [docs/worker-convention.md](docs/worker-convention.md) | Cloud Tasks workers (the order of a job's life, payloads, task names, rejected alternatives) |
+| [docs/repository-docs-convention.md](docs/repository-docs-convention.md) | Documents of a repository (README / CLAUDE.md / `docs/`, fixed file names, the size of CLAUDE.md) |
 | [docs/app-readme-convention.md](docs/app-readme-convention.md) | Application READMEs (README vs CLAUDE.md, the fixed skeleton, what not to write) |
 | [docs/library-readme-convention.md](docs/library-readme-convention.md) | Library READMEs (the godoc / README / CLAUDE.md split, heading vocabulary, what not to write, languages) |
 
@@ -36,7 +37,7 @@ Cloud Run applications built on them) and the **conventions** several repositori
 **When in doubt, ask whether several repositories refer to it.** An explanation only one repository
 uses stays fresher in that repository, where it is fixed together with the code. Usage belongs in each
 repository's README, the API in godoc (pkg.go.dev), and internal design decisions in each repository's
-CLAUDE.md.
+CLAUDE.md or `docs/`.
 
 **This is a public repository.** No private repository names, credentials or personal information.
 The writing rules and the pre-publication checklist are in
