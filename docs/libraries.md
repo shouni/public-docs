@@ -281,8 +281,9 @@ one way: `cut` (the plan, no dependencies) ← `omni` (one generation) ← `runn
 * **Why it is not part of `genai-kit`**: a video is a background generation that has to be polled,
   and its output is a `gs://` object rather than bytes. Neither fits `genai-kit`'s generators, which
   return when the call returns and hand back text, images or audio. So the split is deliberate:
-  `genai-kit` takes text, music and images, this module takes video. Both back off on the same retry
-  policy.
+  `genai-kit` takes text, music and images, this module takes video. The retry policy differs too: the
+  start of a video is resent only when it was refused for rate (429), because after any other failure
+  the video may already be on its way and billed.
 * **No video passes through the process**: the model writes each cut straight to the caller's `gs://`
   prefix, and reference images are handed over as `gs://` too. A worker generating many cuts never
   holds one in memory.
