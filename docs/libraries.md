@@ -12,7 +12,7 @@ It holds only **what cannot be written from inside a single repository**. Everyt
 | Design decisions inside the library, rejected alternatives | The repository's CLAUDE.md |
 
 Libraries are listed from the bottom layer up. The overall design and how the layers relate are in
-"[The whole picture of a personal development ecosystem](https://zenn.dev/snknsk/articles/shouni-go-ecosystem-overview)"
+"[Every app got the same thing wrong](https://zenn.dev/snknsk/articles/shouni-go-ecosystem-overview)"
 (Japanese, like every article linked from this page). Applications and MCP servers are in
 [applications.md](applications.md).
 
