@@ -46,7 +46,7 @@ Web side                               Worker side (gcp-kit/worker.Lifecycle)
 
 | Step | Decision | Reason |
 |---|---|---|
-| 2 → 3 | **Record queued, then enqueue** | The other way round, the late queued overwrites the running the worker wrote. If enqueueing fails, undo queued |
+| 2 → 3 | **Record queued, then enqueue** | The other way round, the late queued overwrites the running the worker wrote. If enqueueing fails, no worker will ever change the record, so replace queued yourself: record failed with the reason, or restore the previous record. Do it on a detached ctx |
 | 5 | Use `Recorder.Begin`: read the previous record once, stop if it already succeeded, otherwise record running | With `AlreadySucceeded` and `Record` as separate calls, another delivery can slip in between |
 | 5 fails | **If the state cannot be read, do not run.** Notify without a record if a notifier exists, and return the error | Falling to "unfinished" rebuilds finished jobs; falling to "finished" ACKs an unfinished job that never runs again. Fall to neither and tell a person |
 | 5 → 6 | Begin before validation | Every attempt shows up in Attempts, and a job rejected by validation still goes through running to failed |
