@@ -106,9 +106,8 @@ you need.
   the order makes them impossible to write. Why, and how apps fill it in, is in
   [worker-convention.md](worker-convention.md).
 * **Progress is recorded in Firestore**: every app keeps its job status in `jobstatus` here, one
-  collection per app, and its history is a query. A GCS counterpart (`go-job-kit`) existed while a
-  prefix scan was enough; once the histories needed filters, the last app moved over and it was
-  archived.
+  collection per app, and its history is a query. It used to be files on
+  GCS, listed by a prefix scan; that stopped being enough once the histories needed filters.
 * **Nothing that does not depend on GCP**: response negotiation and defensive headers went to
   `go-serve-kit`.
 
@@ -190,28 +189,6 @@ The reading normalisation is the subject of
 
 ---
 
-### go-job-kit
-
-> **Archived (2026-12-06).** Its last user moved its job status to Firestore (`gcp-kit/jobstatus`), so the GCS listing, its cache and `paging` lost their callers (`paging` lives on in `go-utils`). The code can still be read.
-
-The shared base for asynchronous jobs that are submitted to Cloud Tasks and write their artifacts to
-object storage. **Whether the output is music, video or comics, the skeleton "submit → record progress →
-page through the history" is the same**, and copies of it in each app's `internal/` drift apart, so the
-shared part was pulled out. Enqueueing itself is `gcp-kit/tasks`; this module holds the state, the
-listing and its cache.
-
-* **It does not reach into the artifacts' domain**: what gets generated is the app's concern; what is
-  shared is only how state is recorded and shown as history.
-* **`joblist` / `paging` / `cache` exist because object storage has no queries**, so a Firestore app
-  (`gcp-kit/jobstatus`) does not need them.
-
-Operational decisions such as concurrent history loading, caching and how `job_id`s are formed are in
-"[Designing AI app artifacts through history, playback and deletion](https://zenn.dev/snknsk/articles/gcs_object_design)".
-
-[GitHub - shouni/go-job-kit](https://github.com/shouni/go-job-kit)
-
----
-
 ### go-notify
 
 Owns only delivering the results of asynchronous pipelines to people. It has no CLI; it is embedded in
@@ -279,8 +256,7 @@ seed and reference images; the fields are in godoc).
 
 * **Why it is a library of its own**: the seed and reference assets, the core of consistency, are
   **needed by both comics and video**. Put in either orchestrator, the other would have to import it.
-  Several repositories, `go-comic-kit` among them, read the same definitions (the archived
-  `go-veo-orchestrator` did too).
+  Several repositories, `go-comic-kit` among them, read the same definitions.
 
 [GitHub - shouni/go-character-kit](https://github.com/shouni/go-character-kit)
 
@@ -317,8 +293,8 @@ one way: `cut` (the plan, no dependencies) ← `omni` (one generation) ← `runn
 * **Keyframes and frame extraction are outside**: a start image is made by the image libraries, and
   continuing from the previous cut's last frame is an interface the caller implements, because reading
   a video and writing an image is storage work.
-* **The successor of `go-veo-orchestrator`, with a different input**: it takes a plan of cuts, not a
-  Music Recipe. Turning a song into cuts is the storyboard, which belongs to the app.
+* **Its input is a plan of cuts, not a song**: turning a song into cuts is the storyboard, which belongs
+  to the app.
 
 [GitHub - shouni/go-video-kit](https://github.com/shouni/go-video-kit)
 
@@ -344,40 +320,3 @@ MangaState and partial regeneration are the subject of
 "[AI comic generation in Go: one state document makes 'redraw only panel 3' possible](https://zenn.dev/snknsk/articles/8896d7672c5f68)".
 
 [GitHub - shouni/go-comic-kit](https://github.com/shouni/go-comic-kit)
-
----
-
-### go-veo-orchestrator
-
-> **Archived (2026-12-06).** Its only user, `ap-mv`, was retired, and `genai-kit` dropped `veo` in v1.10.0. The code can still be read. Video generation continues in [go-video-kit](#go-video-kit).
-
-A backend orchestrator that structures a **Music Recipe** into a sequence of video cuts and hands them
-to Google's video generation AI, **Veo**. AI calls go through `genai-kit`.
-
-* **Its input is the same recipe the music side writes**: it fills in durations and start and end
-  positions from the `MusicRecipe`'s `sections` and `cuts`. Music and video read the same shape, so
-  nothing converts between them.
-* **It contains no Veo client**: the actual call appears only as `ports.VideoRunner`, a one-method
-  contract, and **the implementation is not in this repository** (the caller injects it).
-  Orchestration, keyframe generation and metadata storage are separate concerns.
-
-[GitHub - shouni/go-veo-orchestrator](https://github.com/shouni/go-veo-orchestrator)
-
----
-
-### go-review-kit
-
-> **Archived (2026-12-06).** Its only user, `adk-review`, was retired. The code can still be read.
-
-Takes the diff between two Git references, has an AI review it, then saves the result and notifies,
-as one pipeline.
-
-* **No AI SDK**: unusually for this ecosystem, **it bundles no AI client at all**. The reviewer is a
-  port, `WorkspaceReviewer`, and the consumer plugs in the implementation. Which SDK reviews is the
-  app's choice; a library holding one would push that dependency onto every user. Its only direct
-  dependency is `go-git`.
-
-What plugging in an agent-style reviewer looks like is in
-"[Agents read outside the diff: rebuilding AI review with ADK for Go](https://zenn.dev/snknsk/articles/adk-go-agent-review-practice)".
-
-[GitHub - shouni/go-review-kit](https://github.com/shouni/go-review-kit)
