@@ -6,7 +6,7 @@ Cloud Tasks, and the MCP servers that are the entry point for AI agents.
 It is here to look up **what each app keeps for itself and what it delegates to the libraries**.
 Rules shared by every app are in the conventions ([URL naming](url-naming-convention.md),
 [workers](worker-convention.md)) and are not repeated here. The overall design is in
-"[The whole picture of a personal development ecosystem](https://zenn.dev/snknsk/articles/shouni-go-ecosystem-overview)"
+"[Every app got the same thing wrong](https://zenn.dev/snknsk/articles/shouni-go-ecosystem-overview)"
 (Japanese, like every article linked from this page).
 
 ---
